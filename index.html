@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soviet Kazakhstan — Historical Record & Randomised Quiz</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto+Condensed:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --red: #C0392B;
+            --dark-red: #922B21;
+            --gold: #B7950B;
+            --dark-gold: #7D6608;
+            --light-gold: #F0D080;
+            --parchment: #F5E6C8;
+            --parchment-dark: #E8D5A8;
+            --cream: #FAF0DC;
+            --ink: #1A1008;
+            --ink-light: #3D2B1F;
+            --shadow: rgba(26, 16, 8, 0.35);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #2A1A0A;
+            font-family: 'Roboto Condensed', sans-serif;
+            color: var(--ink);
+            min-height: 100vh;
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.03) 2px, rgba(0, 0, 0, 0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0, 0, 0, 0.02) 2px, rgba(0, 0, 0, 0.02) 4px);
+        }
+
+        /* HEADER */
+        .site-header {
+            background: var(--red);
+            border-bottom: 6px solid var(--gold);
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .site-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(-45deg, transparent, transparent 8px,
+                    rgba(0, 0, 0, 0.05) 8px, rgba(0, 0, 0, 0.05) 16px);
+        }
+
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 28px 24px 20px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            position: relative;
+        }
+
+        .hammer-sickle {
+            font-size: 52px;
+            color: var(--light-gold);
+            text-shadow: 2px 2px 0 var(--dark-gold);
+            flex-shrink: 0;
+            filter: drop-shadow(0 0 8px rgba(176, 148, 11, 0.4));
+        }
+
+        .header-text {
+            flex: 1;
+        }
+
+        .header-eyebrow {
+            font-family: 'Oswald', sans-serif;
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: var(--light-gold);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            opacity: 0.85;
+        }
+
+        .header-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(28px, 5vw, 52px);
+            font-weight: 700;
+            color: var(--cream);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1.05;
+            text-shadow: 3px 3px 0 var(--dark-red);
+        }
+
+        .header-title span {
+            color: var(--light-gold);
+            display: block;
+            font-size: 0.6em;
+            letter-spacing: 5px;
+        }
+
+        .header-slogan {
+            font-family: 'Oswald', sans-serif;
+            font-size: 13px;
+            color: var(--light-gold);
+            letter-spacing: 2px;
+            margin-top: 8px;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .star-row {
+            text-align: center;
+            background: var(--dark-red);
+            padding: 6px;
+            font-size: 14px;
+            color: var(--light-gold);
+            letter-spacing: 8px;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        /* MAIN WRAPPER */
+        .main-wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px 16px 48px;
+        }
+
+        /* OUTER FRAME */
+        .poster-frame {
+            background: var(--parchment);
+            border: 4px solid var(--gold);
+            box-shadow: 0 0 0 2px var(--dark-gold), 0 0 0 8px rgba(176, 148, 11, 0.1), 0 8px 40px rgba(0, 0, 0, 0.6);
+            position: relative;
+        }
+
+        .poster-frame::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(176, 148, 11, 0.4);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* CORNER ORNAMENTS */
+        .corner {
+            position: absolute;
+            width: 36px;
+            height: 36px;
+            border-color: var(--gold);
+            border-style: solid;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .corner-tl {
+            top: 14px;
+            left: 14px;
+            border-width: 3px 0 0 3px;
+        }
+
+        .corner-tr {
+            top: 14px;
+            right: 14px;
+            border-width: 3px 3px 0 0;
+        }
+
+        .corner-bl {
+            bottom: 14px;
+            left: 14px;
+            border-width: 0 0 3px 3px;
+        }
+
+        .corner-br {
+            bottom: 14px;
+            right: 14px;
+            border-width: 0 3px 3px 0;
+        }
+
+        /* TABS */
+        .tabs-bar {
+            display: flex;
+            border-bottom: 3px solid var(--gold);
+            background: var(--ink);
+            position: relative;
+            z-index: 5;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 16px 12px;
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(13px, 2.5vw, 18px);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--parchment-dark);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-right: 1px solid rgba(176, 148, 11, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-btn:last-child {
+            border-right: none;
+        }
+
+        .tab-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: var(--red);
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        .tab-btn.active {
+            background: var(--red);
+            color: var(--cream);
+            text-shadow: 1px 1px 0 var(--dark-red);
+        }
+
+        .tab-btn.active::after {
+            width: 100%;
+        }
+
+        .tab-btn:not(.active):hover {
+            background: rgba(192, 57, 43, 0.2);
+            color: var(--light-gold);
+        }
+
+        .tab-btn .tab-icon {
+            margin-right: 8px;
+            font-size: 1.1em;
+        }
+
+        /* TAB PANELS */
+        .tab-panel {
+            display: none;
+            opacity: 0;
+            transform: translateY(12px);
+            animation: none;
+            padding: 32px 28px 48px;
+        }
+
+        .tab-panel.active {
+            display: block;
+            animation: fadeSlideIn 0.45s cubic-bezier(.4, 0, .2, 1) forwards;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* SECTION HEADER */
+        .section-banner {
+            text-align: center;
+            padding: 16px 0 28px;
+            position: relative;
+        }
+
+        .section-banner h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(22px, 4vw, 38px);
+            font-weight: 700;
+            color: var(--dark-red);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 10px auto 0;
+            max-width: 500px;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--gold));
+        }
+
+        .divider-line:last-child {
+            background: linear-gradient(to left, transparent, var(--gold));
+        }
+
+        .divider-star {
+            color: var(--gold);
+            font-size: 18px;
+        }
+
+        /* INFO CARDS */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 8px;
+        }
+
+        .info-card {
+            background: var(--cream);
+            border: 2px solid var(--gold);
+            box-shadow: 4px 4px 0 var(--dark-gold);
+            transition: transform 0.25s, box-shadow 0.25s;
+            overflow: hidden;
+            cursor: default;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 4px 9px 0 var(--dark-gold);
+        }
+
+        .card-img-wrap {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+            background: var(--ink);
+        }
+
+        .card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: sepia(40%) contrast(1.05);
+            transition: transform 0.4s;
+        }
+
+        .info-card:hover .card-img-wrap img {
+            transform: scale(1.05);
+        }
+
+        .card-img-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 16, 8, 0.8);
+            padding: 6px 10px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--light-gold);
+            text-transform: uppercase;
+        }
+
+        .card-body {
+            padding: 18px;
+        }
+
+        .card-badge {
+            display: inline-block;
+            background: var(--red);
+            color: var(--cream);
+            font-family: 'Oswald', sans-serif;
+            font-size: 10px;
+            letter-spacing: 2px;
+            padding: 3px 10px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--ink);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .card-text {
+            font-size: 14px;
+            line-height: 1.65;
+            color: var(--ink-light);
+        }
+
+        .card-stat {
+            margin-top: 14px;
+            border-top: 1px solid var(--gold);
+            padding-top: 12px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 13px;
+            color: var(--dark-red);
+            letter-spacing: 0.5px;
+        }
+
+        .card-stat strong {
+            font-size: 22px;
+            color: var(--red);
+            display: block;
+            line-height: 1.1;
+        }
+
+        /* FULL-WIDTH NARRATIVE BLOCK */
+        .narrative-block {
+            background: var(--ink);
+            color: var(--parchment);
+            padding: 28px 32px;
+            margin: 28px 0;
+            border-left: 6px solid var(--red);
+            position: relative;
+        }
+
+        .narrative-block::before {
+            content: '❝';
+            position: absolute;
+            top: 12px;
+            left: 16px;
+            font-size: 40px;
+            color: var(--red);
+            opacity: 0.4;
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .narrative-block p {
+            font-size: 15px;
+            line-height: 1.75;
+            padding-left: 28px;
+        }
+
+        .narrative-block h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 18px;
+            color: var(--light-gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            padding-left: 28px;
+        }
+
+        /* PROPAGANDA STRIPE */
+        .propaganda-stripe {
+            background: var(--red);
+            color: var(--cream);
+            padding: 12px 24px;
+            text-align: center;
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(13px, 2.5vw, 18px);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin: 32px 0;
+            border-top: 3px solid var(--dark-gold);
+            border-bottom: 3px solid var(--dark-gold);
+        }
+
+        /* QUIZ */
+        .quiz-intro {
+            text-align: center;
+            padding: 0 0 24px;
+        }
+
+        .quiz-intro p {
+            font-size: 15px;
+            color: var(--ink-light);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .question-card {
+            background: var(--cream);
+            border: 2px solid var(--gold);
+            box-shadow: 3px 3px 0 var(--dark-gold);
+            padding: 22px 24px;
+            margin-bottom: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .question-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 3px 6px 0 var(--dark-gold);
+        }
+
+        .q-number {
+            font-family: 'Oswald', sans-serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: var(--red);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .q-number::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(176, 148, 11, 0.4);
+        }
+
+        .q-text {
+            font-family: 'Oswald', sans-serif;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 480px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .opt-label {
+            display: block;
+            cursor: pointer;
+        }
+
+        .opt-label input {
+            display: none;
+        }
+
+        .opt-inner {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 14px;
+            border: 2px solid transparent;
+            background: var(--parchment-dark);
+            transition: all 0.2s;
+            font-size: 14px;
+            line-height: 1.4;
+            color: var(--ink);
+            font-family: 'Roboto Condensed', sans-serif;
+            border-radius: 0;
+        }
+
+        .opt-inner:hover {
+            border-color: var(--gold);
+            background: #f0e8cc;
+        }
+
+        .opt-letter {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            color: var(--red);
+            font-size: 15px;
+            flex-shrink: 0;
+            min-width: 18px;
+        }
+
+        input[type="radio"]:checked~.opt-inner {
+            border-color: var(--red);
+            background: #fde8e8;
+        }
+
+        /* After check feedback */
+        .opt-inner.correct {
+            border-color: #27AE60 !important;
+            background: #d5f5e3 !important;
+        }
+
+        .opt-inner.wrong {
+            border-color: var(--red) !important;
+            background: #fde8e8 !important;
+            opacity: 0.7;
+        }
+
+        .feedback-box {
+            margin-top: 14px;
+            padding: 12px 16px;
+            border-left: 4px solid var(--gold);
+            background: var(--parchment-dark);
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--ink-light);
+            display: none;
+            animation: fadeSlideIn 0.3s ease forwards;
+        }
+
+        .feedback-box.show {
+            display: block;
+        }
+
+        .feedback-box strong {
+            font-family: 'Oswald', sans-serif;
+            font-size: 14px;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .feedback-correct strong {
+            color: #1E8449;
+        }
+
+        .feedback-wrong strong {
+            color: var(--dark-red);
+        }
+
+        /* SUBMIT BUTTON */
+        .quiz-actions {
+            text-align: center;
+            margin: 32px 0 24px;
+        }
+
+        .btn-submit {
+            font-family: 'Oswald', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: var(--red);
+            color: var(--cream);
+            border: 3px solid var(--dark-red);
+            padding: 14px 48px;
+            cursor: pointer;
+            transition: all 0.15s;
+            box-shadow: 4px 4px 0 var(--dark-red);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit::before {
+            content: '★';
+            margin-right: 10px;
+            color: var(--light-gold);
+        }
+
+        .btn-submit::after {
+            content: ' ★';
+            color: var(--light-gold);
+        }
+
+        .btn-submit:hover {
+            background: var(--dark-red);
+        }
+
+        .btn-submit:active {
+            transform: translate(3px, 3px);
+            box-shadow: 1px 1px 0 var(--dark-red);
+        }
+
+        /* RESULTS PANEL */
+        .results-panel {
+            background: var(--ink);
+            color: var(--parchment);
+            border: 3px solid var(--gold);
+            padding: 32px;
+            text-align: center;
+            margin-top: 24px;
+            display: none;
+            animation: fadeSlideIn 0.5s ease forwards;
+        }
+
+        .results-panel.show {
+            display: block;
+        }
+
+        .result-star {
+            font-size: 40px;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 6px var(--gold));
+        }
+
+        .result-score {
+            font-family: 'Oswald', sans-serif;
+            font-size: 64px;
+            font-weight: 700;
+            color: var(--light-gold);
+            line-height: 1;
+        }
+
+        .result-label {
+            font-family: 'Oswald', sans-serif;
+            font-size: 14px;
+            letter-spacing: 3px;
+            color: var(--parchment-dark);
+            text-transform: uppercase;
+            margin: 4px 0 16px;
+        }
+
+        .result-verdict {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(18px, 3vw, 26px);
+            font-weight: 700;
+            color: var(--red);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .result-sub {
+            font-size: 14px;
+            color: var(--parchment-dark);
+            line-height: 1.6;
+            max-width: 480px;
+            margin: 0 auto 20px;
+        }
+
+        .btn-retry {
+            font-family: 'Oswald', sans-serif;
+            font-size: 15px;
+            letter-spacing: 2px;
+            background: transparent;
+            color: var(--light-gold);
+            border: 2px solid var(--gold);
+            padding: 10px 28px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.2s;
+            margin-top: 8px;
+        }
+
+        .btn-retry:hover {
+            background: var(--gold);
+            color: var(--ink);
+        }
+
+        /* FOOTER */
+        .poster-footer {
+            background: var(--ink);
+            border-top: 4px solid var(--gold);
+            padding: 28px 32px;
+            margin-top: 0;
+        }
+
+        .footer-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 13px;
+            letter-spacing: 3px;
+            color: var(--light-gold);
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .footer-refs {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .footer-refs li {
+            font-size: 12px;
+            color: var(--parchment-dark);
+            padding-left: 20px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .footer-refs li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: var(--red);
+            font-size: 10px;
+            top: 2px;
+        }
+
+        .footer-refs a {
+            color: var(--light-gold);
+            text-decoration: none;
+        }
+
+        .footer-refs a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-copy {
+            text-align: center;
+            margin-top: 20px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: rgba(240, 208, 128, 0.4);
+            text-transform: uppercase;
+        }
+
+        /* DISABLED INPUTS AFTER SUBMIT */
+        .question-card.answered .opt-label {
+            cursor: default;
+            pointer-events: none;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 680px) {
+            .tab-panel {
+                padding: 20px 16px 36px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .narrative-block {
+                padding: 20px 18px 20px 14px;
+            }
+
+            .narrative-block p,
+            .narrative-block h3 {
+                padding-left: 14px;
+            }
+
+            .poster-footer {
+                padding: 20px 18px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .header-inner {
+                flex-direction: column;
+                text-align: center;
+                gap: 12px;
+            }
+
+            .btn-submit {
+                padding: 12px 28px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="hammer-sickle" aria-hidden="true">☭</div>
+            <div class="header-text">
+                <div class="header-eyebrow">Казахская Советская Социалистическая Республика</div>
+                <h1 class="header-title">
+                    Soviet Kazakhstan
+                    <span>1917 – 1991</span>
+                </h1>
+                <div class="header-slogan">«Береги рабочую минуту» · Knowledge is the Weapon of the People</div>
+            </div>
+        </div>
+        <div class="star-row" aria-hidden="true">★ · ★ · ★ · ★ · ★</div>
+    </header>
+
+    <div class="main-wrap">
+        <div class="poster-frame">
+            <div class="corner corner-tl"></div>
+            <div class="corner corner-tr"></div>
+            <div class="corner corner-bl"></div>
+            <div class="corner corner-br"></div>
+
+            <!-- TABS -->
+            <nav class="tabs-bar" role="tablist">
+                <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-info" id="tab-info"
+                    onclick="switchTab('info')">
+                    <span class="tab-icon">📰</span>Historical Record
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-quiz" id="tab-quiz"
+                    onclick="switchTab('quiz')">
+                    <span class="tab-icon">✏️</span>Citizens' Examination
+                </button>
+            </nav>
+
+            <!-- INFO PANEL (unchanged) -->
+            <div id="panel-info" class="tab-panel active" role="tabpanel">
+                <div class="section-banner">
+                    <h2>The Soviet Transformation of Kazakhstan</h2>
+                    <div class="divider">
+                        <div class="divider-line"></div>
+                        <span class="divider-star">✦</span>
+                        <div class="divider-line"></div>
+                    </div>
+                </div>
+                <div class="narrative-block">
+                    <h3>Overview</h3>
+                    <p>Soviet rule profoundly transformed Kazakhstan throughout the 20th century. Rapid
+                        industrialisation, forced collectivisation, mass political repression, and large-scale
+                        environmental exploitation reshaped the land and its people — leaving a complex legacy of
+                        modernisation and catastrophe that continues to shape Kazakhstan today.</p>
+                </div>
+                <div class="propaganda-stripe">
+                    ★ Industrialisation · Collectivisation · Repression · Ecology · Social Change ★
+                </div>
+                <div class="info-grid">
+                    <!-- Card 1 -->
+                    <article class="info-card">
+                        <div class="card-img-wrap">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Karaganda_region.jpg/640px-Karaganda_region.jpg"
+                                alt="Karaganda industrial region"
+                                onerror="this.parentElement.style.background='#3D2B1F'; this.style.display='none'">
+                            <div class="card-img-label">Karaganda Basin, 1930s–1950s</div>
+                        </div>
+                        <div class="card-body">
+                            <span class="card-badge">Industrialisation</span>
+                            <h3 class="card-title">The Industrial Transformation</h3>
+                            <p class="card-text">Beginning in the 1920s–1930s, the Soviet government launched rapid
+                                industrialisation across Kazakhstan. New coal mines, copper smelters, lead plants, and
+                                railways were constructed in Karaganda, Jezkazgan, and Balkhash. Kazakhstan supplied
+                                approximately 30% of the USSR's copper, 70% of its lead, and significant shares of coal,
+                                iron, and steel, becoming one of the backbone industrial regions of the Soviet Union.
+                            </p>
+                            <div class="card-stat"><strong>~30%</strong> of USSR copper output came from Kazakhstan
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Card 2 -->
+                    <article class="info-card">
+                        <div class="card-img-wrap">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Kazakhstan_Gulag_map.jpg/640px-Kazakhstan_Gulag_map.jpg"
+                                alt="Karlag map"
+                                onerror="this.parentElement.style.background='#1A1008'; this.style.display='none'">
+                            <div class="card-img-label">Karlag — Central Kazakhstan</div>
+                        </div>
+                        <div class="card-body">
+                            <span class="card-badge">Forced Labour</span>
+                            <h3 class="card-title">Karlag & the Gulag System</h3>
+                            <p class="card-text">The Karaganda Corrective Labour Camp (Karlag), established in 1931,
+                                became one of the largest camps in the Soviet Gulag network, covering over 300,000 km².
+                                At its peak it held more than 65,000 prisoners — political dissidents, ethnic
+                                minorities, and deported peoples from across the USSR. Prisoners mined coal, constructed
+                                railways, and worked on collective farms in extreme conditions. The forced labour system
+                                was inseparable from Soviet industrialisation.</p>
+                            <div class="card-stat"><strong>65,000+</strong> prisoners at peak capacity</div>
+                        </div>
+                    </article>
+                    <!-- Card 3 -->
+                    <article class="info-card">
+                        <div class="card-img-wrap">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Kazakhs.jpg/640px-Kazakhs.jpg"
+                                alt="Kazakh nomads"
+                                onerror="this.parentElement.style.background='#2A1A0A'; this.style.display='none'">
+                            <div class="card-img-label">Kazakh Nomads, Early 20th Century</div>
+                        </div>
+                        <div class="card-body">
+                            <span class="card-badge">Collectivisation</span>
+                            <h3 class="card-title">Forced Sedentarisation & Famine</h3>
+                            <p class="card-text">The Soviet collectivisation drive of 1928–1933 forcibly settled
+                                Kazakhstan's nomadic and semi-nomadic population. Private livestock was confiscated and
+                                collective farms (kolkhozy) were imposed. The catastrophic disruption to herding
+                                practices triggered a devastating famine between 1930 and 1933, known as Ашаршылык
+                                (Asharshylyk — "Great Hunger"). Around 1.5 million Kazakhs — approximately 40% of the
+                                entire Kazakh population — perished. Hundreds of thousands fled to China, Mongolia, and
+                                other Soviet republics.</p>
+                            <div class="card-stat"><strong>~1.5 million</strong> Kazakhs died in the 1930–33 famine
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Card 4 -->
+                    <article class="info-card">
+                        <div class="card-img-wrap">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Semipalatinsk_nuclear_test_site.jpg/640px-Semipalatinsk_nuclear_test_site.jpg"
+                                alt="Semipalatinsk test site"
+                                onerror="this.parentElement.style.background='#2A1A0A'; this.style.display='none'">
+                            <div class="card-img-label">Semipalatinsk Polygon, 1949–1989</div>
+                        </div>
+                        <div class="card-body">
+                            <span class="card-badge">Nuclear Testing</span>
+                            <h3 class="card-title">The Semipalatinsk Test Site</h3>
+                            <p class="card-text">From 1949 to 1989, the Soviet military conducted 456 nuclear tests at
+                                the Semipalatinsk Test Site in northeast Kazakhstan — the primary Soviet nuclear testing
+                                ground. Approximately 1.5 million people were exposed to radiation. Rates of cancer,
+                                birth defects, and chronic illness among surrounding populations remain dramatically
+                                elevated to this day.</p>
+                            <div class="card-stat"><strong>456</strong> nuclear tests conducted, 1949–1989</div>
+                        </div>
+                    </article>
+                    <!-- Card 5 -->
+                    <article class="info-card">
+                        <div class="card-img-wrap">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/AralSea1989_2008.jpg/640px-AralSea1989_2008.jpg"
+                                alt="Aral Sea shrinkage"
+                                onerror="this.parentElement.style.background='#1A3A5A'; this.style.display='none'">
+                            <div class="card-img-label">The Aral Sea — 1989 vs 2008</div>
+                        </div>
+                        <div class="card-body">
+                            <span class="card-badge">Environmental Disaster</span>
+                            <h3 class="card-title">The Aral Sea Catastrophe</h3>
+                            <p class="card-text">Soviet irrigation projects from the 1960s onward diverted the Syr Darya
+                                and Amu Darya rivers to irrigate cotton fields, steadily depriving the Aral Sea of its
+                                water supply. By the 1980s, the sea had lost 60% of its volume. Fishing communities were
+                                destroyed, the local climate became harsher, and toxic salt-dust storms from the exposed
+                                seabed spread pesticides and disease across the region.</p>
+                            <div class="card-stat"><strong>60%</strong> volume loss by the 1980s</div>
+                        </div>
+                    </article>
+                    <!-- Card 6 -->
+                    <article class="info-card">
+                        <div class="card-img-wrap">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Kazakhstan_school_1950s.jpg/640px-Kazakhstan_school_1950s.jpg"
+                                alt="Soviet school Kazakhstan"
+                                onerror="this.parentElement.style.background='#2A3A2A'; this.style.display='none'">
+                            <div class="card-img-label">Soviet School, Kazakhstan, 1950s</div>
+                        </div>
+                        <div class="card-body">
+                            <span class="card-badge">Social Change</span>
+                            <h3 class="card-title">Education, Literacy & Social Reform</h3>
+                            <p class="card-text">Soviet rule dramatically expanded access to education in Kazakhstan.
+                                Literacy rates rose from approximately 10% in 1917 to over 98% by the 1960s. New
+                                universities, polytechnics, hospitals, and cultural institutions were established. Women
+                                gained formal access to education and professional work. However, these gains came
+                                alongside the suppression of traditional Kazakh culture, the Latinisation and then
+                                Cyrillisation of the Kazakh script, and Stalinist purges that eliminated much of the
+                                Kazakh intelligentsia in the 1930s.</p>
+                            <div class="card-stat"><strong>10% → 98%</strong> literacy rate increase under Soviet rule
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="narrative-block" style="margin-top:32px;">
+                    <h3>Legacy & Conclusion</h3>
+                    <p>Soviet rule modernised Kazakhstan through rapid industrialisation, urban development, and
+                        expanded education — yet this transformation was built on famine, forced labour, nuclear
+                        contamination, and the near-destruction of Kazakh nomadic culture. The environmental and
+                        demographic consequences of the Soviet period continue to shape Kazakhstan's landscape, public
+                        health, and national identity into the 21st century. Kazakhstan declared independence on
+                        December 16, 1991.</p>
+                </div>
+            </div>
+
+            <!-- QUIZ PANEL (dynamic randomised) -->
+            <div id="panel-quiz" class="tab-panel" role="tabpanel">
+                <div class="section-banner">
+                    <h2>Citizens' Examination</h2>
+                    <div class="divider">
+                        <div class="divider-line"></div>
+                        <span class="divider-star">✦</span>
+                        <div class="divider-line"></div>
+                    </div>
+                </div>
+                <div class="quiz-intro">
+                    <p>Answer all nine questions on Soviet Kazakhstan, then press the button to check your results. Each
+                        correct answer will be revealed with a brief explanation. <strong>Questions appear in random
+                            order each time you retake the exam.</strong></p>
+                </div>
+                <div id="quiz-form"></div>
+                <div class="quiz-actions">
+                    <button class="btn-submit" id="submitQuizBtn">Submit for Assessment</button>
+                </div>
+                <div class="results-panel" id="results-panel">
+                    <div class="result-star">★</div>
+                    <div class="result-score" id="result-score"></div>
+                    <div class="result-label" id="result-label"></div>
+                    <div class="result-verdict" id="result-verdict"></div>
+                    <div class="result-sub" id="result-sub"></div>
+                    <button class="btn-retry" id="retryQuizBtn">↺ Retake Examination (New Order)</button>
+                </div>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="poster-footer">
+                <div class="footer-title">★ Sources & References ★</div>
+                <ul class="footer-refs">
+                    <li>History Rise. (n.d.). <em>Soviet Kazakhstan: Industrialization, Collectivization, and Social
+                            Transformation.</em> <a
+                            href="https://historyrise.com/soviet-kazakhstan-industrialization-collectivization-and-social-transformation/"
+                            target="_blank">historyrise.com</a></li>
+                    <li>Wikipedia contributors. (n.d.). <em>Environmental issues in Kazakhstan.</em> <a
+                            href="https://en.wikipedia.org/wiki/Environmental_issues_in_Kazakhstan"
+                            target="_blank">en.wikipedia.org</a></li>
+                    <li>Shayakhmetov, N., Mamytova, S., Jampeissova, Z., & Battalov, K. (2024). <em>History of
+                            Kazakhstan: Educational Manual.</em> Astana IT University.</li>
+                    <li>Wikipedia contributors. (n.d.). <em>Semipalatinsk Test Site; Karlag; Aral Sea.</em> Wikimedia
+                        Foundation.</li>
+                </ul>
+                <div class="footer-copy">Рабочий контроль · For Educational Use · © 2025</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---------- MASTER QUESTION BANK ----------
+        const MASTER_QUESTIONS = [
+            { text: "Which city became the main centre of coal mining and heavy industry in Soviet Kazakhstan?", options: ["Almaty", "Karaganda", "Astana", "Shymkent"], correct: 1, explanation: "Karaganda (Qarağandy) was the centre of Soviet coal mining in Kazakhstan and one of the USSR's most important industrial cities, home to the vast Karaganda coal basin and the Karlag labour camp." },
+            { text: "What was Karlag?", options: ["A Soviet collective farm in southern Kazakhstan", "A large Gulag labour camp near Karaganda", "A Soviet nuclear testing facility", "An industrial copper smelting plant"], correct: 1, explanation: "Karlag (Karaganda Corrective Labour Camp) was one of the largest camps in the Soviet Gulag network. Established in 1931, it held political prisoners, ethnic minorities, and deported peoples who worked in mines and on construction projects." },
+            { text: "Approximately how many Kazakhs died during the famine of 1930–1933 (Asharshylyk)?", options: ["Around 200,000", "Around 500,000", "Around 1.5 million", "Around 4 million"], correct: 2, explanation: "Historians estimate that approximately 1.5 million Kazakhs — around 40% of the entire Kazakh population — died during the Asharshylyk ('Great Hunger') famine of 1930–1933." },
+            { text: "What was the primary cause of the 1930–1933 famine in Kazakhstan?", options: ["A severe regional drought", "Forced collectivisation and confiscation of livestock", "World War II food shortages", "British economic blockade"], correct: 1, explanation: "Forced collectivisation policies, including the confiscation of private livestock and the compulsory settlement of nomadic herders onto collective farms, destroyed the traditional pastoral economy and triggered catastrophic food shortages." },
+            { text: "How many nuclear tests were conducted at the Semipalatinsk Test Site between 1949 and 1989?", options: ["About 50", "About 150", "About 456", "About 1,000"], correct: 2, explanation: "456 nuclear tests were conducted at the Semipalatinsk Test Site between 1949 and 1989, exposing approximately 1.5 million people to radiation and causing long-lasting public health consequences." },
+            { text: "What was the main cause of the Aral Sea's dramatic shrinkage during the Soviet period?", options: ["Nuclear contamination of the water supply", "Diversion of feeder rivers for irrigation of cotton fields", "Industrial chemical dumping by Karaganda factories", "Long-term climate change reducing rainfall"], correct: 1, explanation: "Soviet planners diverted the Syr Darya and Amu Darya rivers to irrigate cotton fields in Central Asia. This deprived the Aral Sea of its water sources, causing it to lose over 60% of its volume by the 1980s." },
+            { text: "What happened to the Kazakh literacy rate under Soviet rule?", options: ["It remained unchanged at around 10%", "It declined due to suppression of the Kazakh language", "It rose dramatically from ~10% to over 98%", "It rose slightly from 40% to about 60%"], correct: 2, explanation: "Under Soviet policies promoting universal education, Kazakhstan's literacy rate rose from approximately 10% in 1917 to over 98% by the 1960s — though this came alongside suppression of traditional Kazakh culture and the Cyrillisation of the alphabet." },
+            { text: "What percentage of the USSR's copper output did Kazakhstan supply during the Soviet period?", options: ["About 5%", "About 30%", "About 70%", "About 90%"], correct: 1, explanation: "Kazakhstan supplied approximately 30% of the USSR's copper output, primarily from the Jezkazgan copper mines, as well as roughly 70% of Soviet lead production." },
+            { text: "When did Kazakhstan declare independence?", options: ["March 15, 1985", "August 24, 1991", "December 16, 1991", "January 1, 1992"], correct: 2, explanation: "Kazakhstan declared independence on December 16, 1991, following the collapse of the Soviet Union. This date is now celebrated as Kazakhstan's Independence Day." }
+        ];
+
+        let currentQuestions = [];   // shuffled array
+        let quizSubmitted = false;
+
+        // Helper: shuffle array (Fisher-Yates)
+        function shuffleArray(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        // Render quiz from currentQuestions
+        function renderQuiz() {
+            const container = document.getElementById('quiz-form');
+            if (!container) return;
+            container.innerHTML = '';
+            currentQuestions.forEach((q, idx) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.setAttribute('data-qidx', idx);
+                // question number display
+                const qNumberDiv = document.createElement('div');
+                qNumberDiv.className = 'q-number';
+                qNumberDiv.innerHTML = `Question ${idx + 1} of ${currentQuestions.length} · ${q.category ? q.category : 'History'}`;
+                const qTextDiv = document.createElement('div');
+                qTextDiv.className = 'q-text';
+                qTextDiv.innerText = q.text;
+                const optionsGrid = document.createElement('div');
+                optionsGrid.className = 'options-grid';
+                // generate options
+                q.options.forEach((opt, optIdx) => {
+                    const label = document.createElement('label');
+                    label.className = 'opt-label';
+                    const radio = document.createElement('input');
+                    radio.type = 'radio';
+                    radio.name = `q_${idx}`;
+                    radio.value = optIdx;
+                    const innerSpan = document.createElement('div');
+                    innerSpan.className = 'opt-inner';
+                    innerSpan.innerHTML = `<span class="opt-letter">${String.fromCharCode(65 + optIdx)}</span>${opt}`;
+                    label.appendChild(radio);
+                    label.appendChild(innerSpan);
+                    optionsGrid.appendChild(label);
+                });
+                const feedbackDiv = document.createElement('div');
+                feedbackDiv.className = 'feedback-box';
+                feedbackDiv.id = `fb_${idx}`;
+                card.appendChild(qNumberDiv);
+                card.appendChild(qTextDiv);
+                card.appendChild(optionsGrid);
+                card.appendChild(feedbackDiv);
+                container.appendChild(card);
+            });
+            // reset global state
+            quizSubmitted = false;
+            // hide results panel
+            const resPanel = document.getElementById('results-panel');
+            if (resPanel) resPanel.classList.remove('show');
+        }
+
+        // Check quiz answers
+        function checkQuiz() {
+            if (quizSubmitted) return;
+            let score = 0;
+            const total = currentQuestions.length;
+
+            for (let i = 0; i < total; i++) {
+                const selectedRadio = document.querySelector(`input[name="q_${i}"]:checked`);
+                const card = document.querySelector(`.question-card[data-qidx="${i}"]`);
+                const fbDiv = document.getElementById(`fb_${i}`);
+                const correctIdx = currentQuestions[i].correct;
+                const explanation = currentQuestions[i].explanation;
+                const optsDiv = card.querySelectorAll('.opt-inner');
+
+                // highlight correct answer
+                if (optsDiv[correctIdx]) optsDiv[correctIdx].classList.add('correct');
+
+                if (selectedRadio) {
+                    const val = parseInt(selectedRadio.value);
+                    if (val === correctIdx) {
+                        score++;
+                        fbDiv.innerHTML = `<strong>✔ Correct!</strong> ${explanation}`;
+                        fbDiv.className = 'feedback-box show feedback-correct';
+                    } else {
+                        if (optsDiv[val]) optsDiv[val].classList.add('wrong');
+                        fbDiv.innerHTML = `<strong>✘ Incorrect.</strong> ${explanation}`;
+                        fbDiv.className = 'feedback-box show feedback-wrong';
+                    }
+                } else {
+                    fbDiv.innerHTML = `<strong>— No answer selected.</strong> ${explanation}`;
+                    fbDiv.className = 'feedback-box show feedback-wrong';
+                }
+                // mark card as answered (disable further inputs)
+                card.classList.add('answered');
+            }
+            quizSubmitted = true;
+            showResults(score, total);
+        }
+
+        function showResults(score, total) {
+            const pct = Math.round((score / total) * 100);
+            const panel = document.getElementById('results-panel');
+            document.getElementById('result-score').textContent = `${score} / ${total}`;
+            document.getElementById('result-label').textContent = `${pct}% correct`;
+            let verdict, sub;
+            if (pct >= 89) {
+                verdict = '★ Excellent, Comrade! ★';
+                sub = 'Outstanding knowledge of Soviet Kazakhstan\'s history. You are a model citizen of the archives.';
+            } else if (pct >= 70) {
+                verdict = 'Good Standing, Comrade';
+                sub = 'Solid understanding of the key events. A few more study sessions will complete your education.';
+            } else if (pct >= 50) {
+                verdict = 'Satisfactory — More Study Required';
+                sub = 'You demonstrate partial knowledge. Revisit the Historical Record tab and consolidate your understanding.';
+            } else {
+                verdict = 'Material Must Be Revisited';
+                sub = 'Your knowledge of Soviet Kazakhstan requires significant reinforcement. Return to the Historical Record and study carefully.';
+            }
+            document.getElementById('result-verdict').textContent = verdict;
+            document.getElementById('result-sub').textContent = sub;
+            panel.classList.add('show');
+            panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Retry: reshuffle questions, re-render, enable fresh state
+        function retryQuiz() {
+            currentQuestions = shuffleArray(MASTER_QUESTIONS);
+            renderQuiz();
+            // Also reset any leftover UI state
+            const panel = document.getElementById('results-panel');
+            if (panel) panel.classList.remove('show');
+            quizSubmitted = false;
+            // Scroll to quiz top smoothly
+            document.getElementById('panel-quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Tab switching (preserved)
+        function switchTab(id) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-selected', 'false');
+            });
+            document.getElementById('panel-' + id).classList.add('active');
+            document.getElementById('tab-' + id).classList.add('active');
+            document.getElementById('tab-' + id).setAttribute('aria-selected', 'true');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initial load: shuffle and render quiz
+        window.addEventListener('DOMContentLoaded', () => {
+            currentQuestions = shuffleArray(MASTER_QUESTIONS);
+            renderQuiz();
+            // attach event listeners
+            document.getElementById('submitQuizBtn').addEventListener('click', checkQuiz);
+            document.getElementById('retryQuizBtn').addEventListener('click', retryQuiz);
+            // set default active tab
+            document.getElementById('panel-info').classList.add('active');
+            document.getElementById('tab-info').classList.add('active');
+        });
+    </script>
+</body>
+
+</html>
